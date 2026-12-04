@@ -1,0 +1,18 @@
+{
+  "_lisezmoi": "Ordre et durées (secondes) des slides de l'écran du clubhouse, lus par boucle.html à chaque tour. Pour retirer une slide, supprimer sa ligne ; pour en ajouter une, mettre le JPG 1920x900 dans ecran/ (ou ecran/fixes/) et ajouter une ligne.",
+  "slides": [
+    { "fichier": "fixes/carte-bieres.jpg", "duree": 15 },
+    { "fichier": "fixes/carte-softs.jpg", "duree": 15 },
+    { "fichier": "resultats.jpg", "duree": 15 },
+    { "fichier": "programme.jpg", "duree": 15 },
+    { "fichier": "calendrier-u14.jpg", "duree": 12 },
+    { "fichier": "calendrier-u16.jpg", "duree": 12 },
+    { "fichier": "calendrier-u18.jpg", "duree": 12 },
+    { "fichier": "calendrier-ladies.jpg", "duree": 12 },
+    { "fichier": "calendrier-seniors.jpg", "duree": 12 },
+    { "fichier": "calendrier-seniors-dev.jpg", "duree": 12 },
+    { "fichier": "fixes/cranoel.jpg", "duree": 12 },
+    { "fichier": "fixes/partenaires.jpg", "duree": 15 },
+    { "fichier": "fixes/formation-msa.jpg", "duree": 20 }
+  ]
+}

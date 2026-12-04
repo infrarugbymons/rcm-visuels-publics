@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCM - Écran clubhouse (boucle)</title>
+<style>
+  /* Cache le curseur de la souris partout sur la page */
+  html, body, * { cursor: none !important; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+  img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain;
+        opacity: 0; transition: opacity .6s ease; }
+  img.visible { opacity: 1; }
+</style>
+</head>
+<body>
+<img id="a" alt=""><img id="b" alt="">
+<script>
+  // Une seule page pour toute la playlist de l'écran : Yodeck ne charge plus
+  // qu'une page web, donc plus de curseur entre les slides.
+  // Ordre et durées : boucle.json (relu à chaque tour).
+  var SECOURS = [
+    { fichier: 'fixes/carte-bieres.jpg', duree: 15 }, { fichier: 'fixes/carte-softs.jpg', duree: 15 },
+    { fichier: 'resultats.jpg', duree: 15 }, { fichier: 'programme.jpg', duree: 15 },
+    { fichier: 'calendrier-u14.jpg', duree: 12 }, { fichier: 'calendrier-u16.jpg', duree: 12 },
+    { fichier: 'calendrier-u18.jpg', duree: 12 }, { fichier: 'calendrier-ladies.jpg', duree: 12 },
+    { fichier: 'calendrier-seniors.jpg', duree: 12 }, { fichier: 'calendrier-seniors-dev.jpg', duree: 12 },
+    { fichier: 'fixes/cranoel.jpg', duree: 12 }, { fichier: 'fixes/partenaires.jpg', duree: 15 },
+    { fichier: 'fixes/formation-msa.jpg', duree: 20 }
+  ];
+  var slides = SECOURS, i = -1, calques = [document.getElementById('a'), document.getElementById('b')], actif = 0;
+
+  // Les images sont relues au plus toutes les 10 minutes (mises à jour sans surcharger le Wi-Fi)
+  function version() { return Math.floor(Date.now() / 600000); }
+
+  function chargerListe(suite) {
+    var x = new XMLHttpRequest();
+    x.open('GET', 'boucle.json?t=' + version());
+    x.timeout = 10000;
+    x.onload = function () {
+      try { var s = JSON.parse(x.responseText).slides; if (s && s.length) slides = s; } catch (e) {}
+      suite();
+    };
+    x.onerror = x.ontimeout = suite;
+    x.send();
+  }
+
+  function suivante() {
+    i++;
+    if (i >= slides.length) { i = -1; chargerListe(suivante); return; }
+    var s = slides[i], url = s.fichier + '?t=' + version(), pre = new Image(), fait = false;
+    function afficher(ok) {
+      if (fait) return; fait = true;
+      if (!ok) { setTimeout(suivante, 500); return; } // image absente : on passe à la suivante
+      var prochain = calques[1 - actif];
+      prochain.src = url;
+      prochain.classList.add('visible');
+      calques[actif].classList.remove('visible');
+      actif = 1 - actif;
+      setTimeout(suivante, (s.duree || 12) * 1000);
+    }
+    pre.onload = function () { afficher(true); };
+    pre.onerror = function () { afficher(false); };
+    setTimeout(function () { afficher(pre.complete && pre.naturalWidth > 0); }, 15000);
+    pre.src = url;
+  }
+
+  chargerListe(suivante);
+</script>
+</body>
+</html>
